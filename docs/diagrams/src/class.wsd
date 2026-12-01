@@ -1,0 +1,151 @@
+
+@startuml
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing false
+
+top to bottom direction
+
+package "app" {
+
+    class Main {
+        + main(args : String[]) : void
+    }
+
+}
+
+package "model" {
+
+    class Room  {
+        - id : int
+        - name : String
+        - capacity : long
+    }
+    
+    class Booking {
+        - ID : int
+        - romm : Room
+        - date : LocalDate
+        - start_time : LocalTime
+        - end_time : LocalTime
+    }
+    
+    Room "1" -- "0..*" Booking
+}
+
+package "service" {
+
+    class RoomService {
+        - roomRepository : RoomRepository
+    
+        + deleteIfExist(id : int) : boolean
+        + update(id : int, name : String, capacity : long) : Room
+        + findAvailableRooms(date : LocalDate, startTime : LocalTime, endTime : LocalTime) : List<Room>
+    }
+    
+    class BookingService{
+    
+        - bookingRepository : BookingRepository
+        + deleteIfExist(ID :long) : boolen
+        + update(Id : long, room : Romm, date : LocalDate, start_time : LocalTime, end_time : LocalTime) : Booking
+        + updateTimeSlot(ID : long, date : LocalDate, start_time : LocalTime, end_time : LocalTime) : Booking
+        + updateRoom (ID : long, room : Room) : Booking
+    
+    }
+
+}
+
+package "dao" {
+
+    interface RoomRepository {
+        + findAvailableRooms(date : LocalDate, startTime : LocalTime, endTime : LocalTime) : List<Room>
+        + deleteById(Id : long) : void
+    }
+
+    interface BookingRepository {
+        + findByRoomId(roomId : long)
+    }
+    
+}
+
+RoomService --> RoomRepository
+BookingService --> BookingRepository
+
+RoomRepository ..> Room
+BookingRepository ..> Booking
+
+package "databse" {
+    class DBConnection {
+        - connection : Connection
+        + getInstance() : Connection
+    }
+
+}
+
+RoomRepository --> DBConnection
+BookingRepository --> DBConnection
+
+package "exeception" {
+    class RoomAlreadyBookedException {
+    }
+    class InvalidTimeSlotException {
+    }
+    class PastBookingDateException {
+    }
+
+}
+
+BookingService ..> RoomAlreadyBookedException
+BookingService ..> InvalidTimeSlotException
+BookingService ..> PastBookingDateException
+
+package "view" {
+
+    class AdminView {
+        - roomView : RoomView
+        - bookingView : BookingView
+        - scanner : Scanner
+
+        + run(args : String[]) : void
+        + displayMenu() : void
+    }
+
+    class RoomView {
+        - roomService : RoomService
+        - scanner : Scanner
+
+        + displayMenu() : void
+        + displayRooms() : void
+        + displayRoomById() : void
+        + displayAvailableRooms() : void
+        + createRoom() : void
+        + deleteRoom() : void
+        + updateRoom() : void
+    }
+
+    class BookingView {
+        - bookingService : BookingService
+        - scanner : Scanner
+
+        + displayMenu() : void
+        + displayBookings() : void
+        + displayBookingById() : void
+        + createBooking() : void
+        + deleteBooking() : void
+        + updateBooking() : void
+        + updateTimeSlot() : void
+        + updateRoom() : void
+    }
+}
+
+Main ..> AdminView
+
+AdminView --> RoomView
+AdminView --> BookingView
+
+RoomView --> RoomService
+BookingView --> BookingService
+
+
+@enduml

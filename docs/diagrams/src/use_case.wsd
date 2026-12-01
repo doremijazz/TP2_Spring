@@ -1,0 +1,48 @@
+@startuml
+
+
+left to right direction
+
+actor "User" as U
+actor "Admin" as A
+
+
+rectangle "Gestion des salles"{
+
+    usecase "Faire une réservation" as UC3
+    usecase "Gerer les salles" as UC1
+    usecase "Gerer les reservations" as UC2
+    usecase "Ajouter une réservation" as UC6
+    usecase "Verifier la capacité de la salle" as UC5
+    usecase "Verifier qu'une salle est libre" as UC4
+    
+    
+
+    note right of UC1
+    * Afficher les salles
+    * Consulter les salles
+    * Ajouter une salle
+    * Modifier une salle
+    * Supprimer une salle
+    end note
+
+    note right of UC2
+    * Consulter les réservations
+    * Modifier les reservations
+    * Supprimer une réservation
+    end note
+    
+}
+
+A--UC1
+A--UC2
+U--UC3
+UC3 ..> UC4 : <<include>>
+UC3 ..> UC5 : <<include>>
+UC6 .left.> UC2 : <<extend>>
+
+UC6 ..> UC4 : <<include>>
+UC6 ..> UC5 : <<include>>
+
+
+@enduml
