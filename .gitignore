@@ -1,0 +1,222 @@
+# ==========================================
+# MAVEN
+# ==========================================
+
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+
+# Conserver Maven Wrapper
+!.mvn/
+!.mvn/wrapper/
+!.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
+!mvnw
+!mvnw.cmd
+
+# ==========================================
+# JAVA
+# ==========================================
+
+.class
+*.jar
+*.war
+*.ear
+*.nar
+*.jmod
+*.hprof
+*.jfr
+hs_err_pid*
+replay_pid*
+
+# Exception pour Maven Wrapper
+!.mvn/wrapper/maven-wrapper.jar
+
+# ==========================================
+# SPRING BOOT
+# ==========================================
+
+HELP.md
+.springBeans
+.sts4-cache/
+.spring-boot-devtools.properties
+
+# ==========================================
+# CONFIGURATION LOCALE ET SECRETS
+# ==========================================
+
+.env
+.env.*
+!.env.example
+!.env.template
+
+application-local.properties
+application-local.yml
+application-local.yaml
+
+application-secret.properties
+application-secret.yml
+application-secret.yaml
+
+secrets.properties
+secrets.yml
+secrets.yaml
+
+*.pem
+*.key
+*.p12
+*.jks
+
+# ==========================================
+# BASES DE DONNEES LOCALES
+# ==========================================
+
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.mv.db
+*.trace.db
+*.lock.db
+*.h2.db
+
+# ==========================================
+# LOGS
+# ==========================================
+
+logs/
+*.log
+*.log.*
+*.stacktrace
+
+# ==========================================
+# VISUAL STUDIO CODE
+# ==========================================
+
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/tasks.json
+
+.history/
+*.code-workspace
+
+# ==========================================
+# PLANTUML
+# ==========================================
+
+# Fichiers temporaires
+*.puml.tmp
+*.plantuml.tmp
+*.wsd.tmp
+
+# Cache local
+.plantuml-cache/
+
+# Conserver les diagrammes sources et exports
+!docs/
+!docs/diagrams/
+!docs/diagrams/src/
+!docs/diagrams/out/
+
+# ==========================================
+# TESTS ET COUVERTURE DE CODE
+# ==========================================
+
+coverage/
+test-output/
+surefire-reports/
+failsafe-reports/
+jacoco.exec
+jacoco-it.exec
+.jacoco/
+.scannerwork/
+
+# ==========================================
+# INTELLIJ IDEA
+# ==========================================
+
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# ==========================================
+# ECLIPSE / SPRING TOOL SUITE
+# ==========================================
+
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated/
+.apt_generated_tests/
+.metadata/
+bin/
+
+# ==========================================
+# NETBEANS
+# ==========================================
+
+nbproject/private/
+nbbuild/
+nbdist/
+.nb-gradle/
+
+# ==========================================
+# FICHIERS TEMPORAIRES
+# ==========================================
+
+.tmp
+.temp
+.bak
+.backup
+.old
+.orig
+.swp
+.swo
+*~
+
+.cache/
+.tmp/
+temp/
+
+# ==========================================
+# WINDOWS
+# ==========================================
+
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.lnk
+.stackdump
+
+# ==========================================
+# MACOS
+# ==========================================
+
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# ==========================================
+# LINUX
+# ==========================================
+
+.directory
+.Trash-*
+.nfs*
