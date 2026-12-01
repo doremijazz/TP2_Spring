@@ -114,9 +114,9 @@ logs/
 # ==========================================
 
 # Fichiers temporaires
-*.puml.tmp
-*.plantuml.tmp
-*.wsd.tmp
+.puml.tmp
+.plantuml.tmp
+.wsd.tmp
 
 # Cache local
 .plantuml-cache/
