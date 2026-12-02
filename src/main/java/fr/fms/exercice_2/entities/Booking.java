@@ -3,6 +3,9 @@ package fr.fms.exercice_2.entities;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+import jakarta.persistence.Entity;
+
+@Entity
 public class Booking {
     private Long id;
     private Room room;

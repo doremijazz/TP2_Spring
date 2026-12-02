@@ -1,5 +1,51 @@
 package fr.fms.exercice_2.business;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import fr.fms.exercice_2.dao.RoomRepository;
+import fr.fms.exercice_2.entities.Room;
+
+@Service 
 public class RoomService {
-    
+    private final RoomRepository roomRepository;
+
+    public RoomService(RoomRepository roomRepository) {
+        this.roomRepository = roomRepository;
+    }
+
+    boolean deleteIfExists(Long id) {
+        if (roomRepository.existsById(id)) {
+            roomRepository.deleteById(id);
+            return true;
+        }
+        return false;
+    }
+
+    Room update(Long id, String name, Long capacity) {
+        Room room = roomRepository.findById(id).orElse(null);
+        if (room != null) {
+            room.setName(name);
+            room.setCapacity(capacity);
+            return roomRepository.save(room);
+        }
+        return null;
+    }
+
+    public List<Room> findAvailableRooms(
+            LocalDate date,
+            LocalTime startTime,
+            LocalTime endTime) {
+
+        if (!startTime.isBefore(endTime)) {
+            throw new IllegalArgumentException(
+                "Start time must be before end time");
+        }
+
+        return roomRepository.findAvailableRooms(
+                date, startTime, endTime);
+    }
 }

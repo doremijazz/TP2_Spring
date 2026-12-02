@@ -1,5 +1,8 @@
 package fr.fms.exercice_2.entities;
 
+import jakarta.persistence.Entity;
+
+@Entity
 public class Room {
     private Long id;
     private String name;
