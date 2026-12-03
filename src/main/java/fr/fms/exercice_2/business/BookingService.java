@@ -7,13 +7,17 @@ import org.springframework.stereotype.Service;
 
 import fr.fms.exercice_2.dao.BookingRepository;
 import fr.fms.exercice_2.entities.Booking;
+import fr.fms.exercice_2.dao.RoomRepository;
+import fr.fms.exercice_2.entities.Room;
 
 @Service
 public class BookingService {
     private final BookingRepository bookingRepository;
+    private final RoomRepository roomRepository;
 
-    public BookingService(BookingRepository bookingRepository) {
+    public BookingService(BookingRepository bookingRepository, RoomRepository roomRepository) {
         this.bookingRepository = bookingRepository;
+        this.roomRepository = roomRepository;
     }
 
     public boolean deleteIfExists(Long id) {
@@ -54,6 +58,25 @@ public class BookingService {
             return bookingRepository.save(booking);
         }
         return null;
+    }
+
+    public Object findAll() {
+        return bookingRepository.findAll();
+    }
+
+    public Object findById(Long id) {
+        return bookingRepository.findById(id);
+    }
+    }
+
+    public void createBooking(Long roomId, LocalDate localDate, LocalTime localTime, LocalTime localTime2) {
+        Room room = roomRepository.findById(roomId).orElseThrow(() -> new IllegalArgumentException("Room not found"));
+        Booking booking = new Booking();
+        booking.setRoom(room);
+        booking.setDate(localDate);
+        booking.setStart_time(localTime);
+        booking.setEnd_time(localTime2);
+        bookingRepository.save(booking);
     }
 
     
