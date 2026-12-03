@@ -29,12 +29,17 @@ public class RoomView {
     }
 
     public void displayAllRooms() {
+        System.out.println("=== All Rooms ===");
+        System.out.printf("%-5s | %-10s | %-10s\n", "ID", "Name", "Capacity");
+        System.out.println("-".repeat(65));
         roomService.findAll().forEach(System.out::println);
+        System.out.println();
     }
 
     public void displayRoomDetailsById() {
         System.out.print("Enter room ID: ");
         Long id = scanner.nextLong();
+        scanner.nextLine(); // Consume the newline character
         roomService.findById(id).ifPresentOrElse(
             System.out::println,
             () -> System.out.println("Room not found")
@@ -58,6 +63,7 @@ public class RoomView {
         } catch (Exception e) {
             System.out.println("Invalid input. Please try again.");
         }
+        scanner.nextLine(); // Consume the newline character
     }
 
     public void createRoom() {
@@ -71,6 +77,8 @@ public class RoomView {
             roomService.createRoom(name, capacity);
 
             System.out.println("Room created successfully.");
+
+            scanner.nextLine(); // Consume the newline character
 
         } catch (NumberFormatException e) {
             System.out.println("Invalid capacity: enter a number.");
@@ -90,6 +98,7 @@ public class RoomView {
 
             System.out.print("Enter new room capacity: ");
             Long capacity = Long.parseLong(scanner.nextLine());
+            scanner.nextLine(); // Consume the newline character
 
             Room updatedRoom = roomService.update(id, name, capacity);
             if (updatedRoom != null) {
@@ -109,6 +118,7 @@ public class RoomView {
     public void deleteRoom() {
         System.out.print("Enter room ID to delete: ");
         Long id = scanner.nextLong();
+        scanner.nextLine(); // Consume the newline character
         if (roomService.deleteIfExists(id)) {
             System.out.println("Room deleted successfully.");
         } else {
