@@ -22,5 +22,113 @@ public class BookingView {
         System.out.println("7. Delete a booking");
         System.out.println("8. Exit");
     }
+
+    void displayAllBookings() {
+        bookingService.findAll().forEach(System.out::println);
+    }
+
+    void displayBookingDetailsById() {
+        System.out.print("Enter booking ID: ");
+        Long id = scanner.nextLong();
+        bookingService.findById(id).ifPresentOrElse(
+            System.out::println,
+            () -> System.out.println("Booking not found")
+        );
+    }
+
+    void createBooking() {
+        System.out.print("Enter room ID: ");
+        Long roomId = scanner.nextLong();
+        System.out.print("Enter date (YYYY-MM-DD): ");
+        String dateInput = scanner.next();
+        System.out.print("Enter start time (HH:MM): ");
+        String startTimeInput = scanner.next();
+        System.out.print("Enter end time (HH:MM): ");
+        String endTimeInput = scanner.next();
+
+        try {
+            bookingService.createBooking(
+                roomId,
+                java.time.LocalDate.parse(dateInput),
+                java.time.LocalTime.parse(startTimeInput),
+                java.time.LocalTime.parse(endTimeInput)
+            );
+            System.out.println("Booking created successfully.");
+        } catch (Exception e) {
+            System.out.println("Invalid input. Please try again.");
+        }
+    }
+
+    void deleteBooking() {
+        System.out.print("Enter booking ID to delete: ");
+        Long id = scanner.nextLong();
+        if (bookingService.deleteIfExists(id)) {
+            System.out.println("Booking deleted successfully.");
+        } else {
+            System.out.println("Booking not found.");
+        }
+    }
+
+    void updateBooking() {
+        System.out.print("Enter booking ID to update: ");
+        Long id = scanner.nextLong();
+        System.out.print("Enter new room ID: ");
+        Long roomId = scanner.nextLong();
+        System.out.print("Enter new date (YYYY-MM-DD): ");
+        String dateInput = scanner.next();
+        System.out.print("Enter new start time (HH:MM): ");
+        String startTimeInput = scanner.next();
+        System.out.print("Enter new end time (HH:MM): ");
+        String endTimeInput = scanner.next();
+
+        try {
+            bookingService.update(
+                id,
+                roomId,
+                java.time.LocalDate.parse(dateInput),
+                java.time.LocalTime.parse(startTimeInput),
+                java.time.LocalTime.parse(endTimeInput)
+            );
+            System.out.println("Booking updated successfully.");
+        } catch (Exception e) {
+            System.out.println("Invalid input. Please try again.");
+        }
+    }
+
+    void updateBookingTimeSlot() {
+        System.out.print("Enter booking ID to update time slot: ");
+        Long id = scanner.nextLong();
+        System.out.print("Enter new date (YYYY-MM-DD): ");
+        String dateInput = scanner.next();
+        System.out.print("Enter new start time (HH:MM): ");
+        String startTimeInput = scanner.next();
+        System.out.print("Enter new end time (HH:MM): ");
+        String endTimeInput = scanner.next();
+
+        try {
+            bookingService.updateTimeSlot(
+                id,
+                java.time.LocalDate.parse(dateInput),
+                java.time.LocalTime.parse(startTimeInput),
+                java.time.LocalTime.parse(endTimeInput)
+            );
+            System.out.println("Booking time slot updated successfully.");
+        } catch (Exception e) {
+            System.out.println("Invalid input. Please try again.");
+        }
+    }
+
+    void updateBookingRoom() {
+        System.out.print("Enter booking ID to update room: ");
+        Long id = scanner.nextLong();
+        System.out.print("Enter new room ID: ");
+        Long roomId = scanner.nextLong();
+
+        if (bookingService.updateRoom(id, roomId) != null) {
+            System.out.println("Booking room updated successfully.");
+        } else {
+            System.out.println("Booking not found.");
+        }
+    }
     
 }
