@@ -17,6 +17,10 @@ public class RoomService {
         this.roomRepository = roomRepository;
     }
 
+    public List<Room> findAll() {
+        return roomRepository.findAll();
+    }
+
     boolean deleteIfExists(Long id) {
         if (roomRepository.existsById(id)) {
             roomRepository.deleteById(id);
