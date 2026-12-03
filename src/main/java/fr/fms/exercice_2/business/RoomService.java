@@ -57,4 +57,23 @@ public class RoomService {
     public Optional<Room> findById(Long id) {
         return roomRepository.findById(id);
     }
+
+    public void createRoom(String name, Long capacity) {
+
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException(
+                "Room name cannot be empty");
+        }
+
+        if (capacity == null || capacity <= 0) {
+            throw new IllegalArgumentException(
+                "Room capacity must be greater than zero");
+        }
+
+        Room room = new Room();
+        room.setName(name);
+        room.setCapacity(capacity);
+
+        roomRepository.save(room);
+    }
 }
