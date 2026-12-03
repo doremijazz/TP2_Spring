@@ -21,13 +21,13 @@ public interface RoomRepository extends JpaRepository<Room, Long>{
             SELECT b FROM Booking b
             WHERE b.room = r
             AND b.date = :date
-            AND b.startTime < :endTime
-            AND b.endTime > :startTime
+            AND b.start_time < :end_time
+            AND b.end_time > :start_time
         )
         """)
     List<Room> findAvailableRooms(
             @Param("date") LocalDate date,
-            @Param("startTime") LocalTime startTime,
-            @Param("endTime") LocalTime endTime);
+            @Param("start_time") LocalTime start_time,
+            @Param("end_time") LocalTime end_time);
 }
 
