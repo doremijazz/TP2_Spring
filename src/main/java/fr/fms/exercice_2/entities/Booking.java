@@ -3,18 +3,34 @@ package fr.fms.exercice_2.entities;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class Booking {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "room_id", nullable = false)
     private Room room;
+
+    @Column(nullable = false)
     private LocalDate date;
+
+    @Column(name = "start_time", nullable = false)
     private LocalTime start_time;
+
+    @Column(name = "end_time", nullable = false)
     private LocalTime end_time;
 
-    public Booking(Long id, Room room, LocalDate date, LocalTime start_time, LocalTime end_time) {
-        this.id = id;
+    public Booking(Room room, LocalDate date, LocalTime start_time, LocalTime end_time) {
         this.room = room;
         this.date = date;
         this.start_time = start_time;
