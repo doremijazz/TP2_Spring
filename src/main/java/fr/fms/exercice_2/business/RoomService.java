@@ -22,7 +22,7 @@ public class RoomService {
         return roomRepository.findAll();
     }
 
-    boolean deleteIfExists(Long id) {
+    public boolean deleteIfExists(Long id) {
         if (roomRepository.existsById(id)) {
             roomRepository.deleteById(id);
             return true;
@@ -30,7 +30,7 @@ public class RoomService {
         return false;
     }
 
-    Room update(Long id, String name, Long capacity) {
+    public Room update(Long id, String name, Long capacity) {
         Room room = roomRepository.findById(id).orElse(null);
         if (room != null) {
             room.setName(name);
