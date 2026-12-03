@@ -11,10 +11,11 @@ import fr.fms.exercice_2.entities.Room;
 public class RoomView {
 
     private final RoomService roomService;
-    private final Scanner scanner = new Scanner(System.in);
+    private final Scanner scanner;
 
-    public RoomView(RoomService roomService) {
+    public RoomView(RoomService roomService, Scanner scanner) {
         this.roomService = roomService;
+        this.scanner =scanner;
     }
 
     public void displayMenu() {

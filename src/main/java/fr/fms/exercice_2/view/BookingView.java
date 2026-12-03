@@ -11,6 +11,11 @@ public class BookingView {
     BookingService bookingService;
     Scanner scanner;
 
+    public BookingView(BookingService bookingService, Scanner scanner) {
+        this.bookingService = bookingService;
+        this.scanner = scanner;
+    }
+
     void displayBookingMenu() {
         System.out.println("=== Booking Menu ===");
         System.out.println("1. Display all bookings");
