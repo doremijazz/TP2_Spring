@@ -69,7 +69,6 @@ public class BookingService {
     public Optional<Booking> findById(Long id) {
         return bookingRepository.findById(id);
     }
-    }
 
     public void createBooking(Long roomId, LocalDate localDate, LocalTime localTime, LocalTime localTime2) {
         Room room = roomRepository.findById(roomId).orElseThrow(() -> new IllegalArgumentException("Room not found"));
