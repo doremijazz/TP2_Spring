@@ -21,6 +21,10 @@ public class Booking {
         this.end_time = end_time;
     }
 
+    public Booking() {
+        //TODO Auto-generated constructor stub
+    }
+
     // Getters and Setters
     public Long getId() {
         return id;
