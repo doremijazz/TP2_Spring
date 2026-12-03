@@ -3,6 +3,7 @@ package fr.fms.exercice_2.business;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
@@ -53,7 +54,7 @@ public class RoomService {
                 date, startTime, endTime);
     }
 
-    public Room findById(Long id) {
-        return roomRepository.findById(id).orElse(null);
+    public Optional<Room> findById(Long id) {
+        return roomRepository.findById(id);
     }
 }
