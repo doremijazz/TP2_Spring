@@ -106,7 +106,7 @@ public class BookingView {
         String endTimeInput = scanner.next();
 
         try {
-            bookingService.updateTimeSlot(
+            bookingService.upadateTimeSlot(
                 id,
                 java.time.LocalDate.parse(dateInput),
                 java.time.LocalTime.parse(startTimeInput),
