@@ -2,6 +2,8 @@ package fr.fms.exercice_2.business;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
@@ -60,11 +62,11 @@ public class BookingService {
         return null;
     }
 
-    public Object findAll() {
+    public List<Booking> findAll() {
         return bookingRepository.findAll();
     }
 
-    public Object findById(Long id) {
+    public Optional<Booking> findById(Long id) {
         return bookingRepository.findById(id);
     }
     }
