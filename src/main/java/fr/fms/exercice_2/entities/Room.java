@@ -1,15 +1,24 @@
 package fr.fms.exercice_2.entities;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
 @Entity
 public class Room {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false)
     private String name;
+
+    @Column(nullable = false)
     private long capacity;
 
-    public Room(Long id, String name, long capacity) {
-        this.id = id;
+    public Room(String name, long capacity) {
         this.name = name;
         this.capacity = capacity;
     }
@@ -41,5 +50,9 @@ public class Room {
 
     public void setCapacity(long capacity) {
         this.capacity = capacity;
+    }
+
+    public String toString() {
+        return String.format("%-5d | %-10s | %-10s", id, name, capacity);
     }
 }
