@@ -52,4 +52,8 @@ public class RoomService {
         return roomRepository.findAvailableRooms(
                 date, startTime, endTime);
     }
+
+    public Room findById(Long id) {
+        return roomRepository.findById(id).orElse(null);
+    }
 }
