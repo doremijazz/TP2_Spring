@@ -14,6 +14,10 @@ public class Room {
         this.capacity = capacity;
     }
 
+    public Room() {
+        //TODO Auto-generated constructor stub
+    }
+
     // Getters and Setters
     public Long getId() {
         return id;
