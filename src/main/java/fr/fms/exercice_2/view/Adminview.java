@@ -5,20 +5,25 @@ import java.util.Scanner;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
+import fr.fms.exercice_2.config.DataInitializer;
+
 @Component
 public class AdminView implements CommandLineRunner {
 
     private final RoomView roomView;
     private final BookingView bookingView;
     private final Scanner scanner;
+    private final DataInitializer dataInitializer;
 
     public AdminView(RoomView roomView,
                      BookingView bookingView,
-                     Scanner scanner) {
+                     Scanner scanner,
+                     DataInitializer dataInitializer) {
 
         this.roomView = roomView;
         this.bookingView = bookingView;
         this.scanner = scanner;
+        this.dataInitializer = dataInitializer;
     }
 
     public void displayMenu() {
@@ -31,6 +36,8 @@ public class AdminView implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
+
+        dataInitializer.initData();
 
         boolean exit = false;
 
