@@ -16,7 +16,7 @@ public class BookingService {
         this.bookingRepository = bookingRepository;
     }
 
-    boolean delteIfExists(Long id) {
+    public boolean deleteIfExists(Long id) {
         if (bookingRepository.existsById(id)) {
             bookingRepository.deleteById(id);
             return true;
@@ -24,7 +24,7 @@ public class BookingService {
         return false;
     }
 
-    Booking upadte (Long id, Long roomId, LocalDate date, LocalTime startTime, LocalTime endTime) {
+    public Booking update (Long id, Long roomId, LocalDate date, LocalTime startTime, LocalTime endTime) {
         Booking booking = bookingRepository.findById(id).orElse(null);
         if (booking != null) {
             booking.setId(roomId);
@@ -36,7 +36,7 @@ public class BookingService {
         return null;
     }
 
-    Booking upadateTimeSlot(Long id, LocalDate date, LocalTime startTime, LocalTime endTime) {
+    public Booking upadateTimeSlot(Long id, LocalDate date, LocalTime startTime, LocalTime endTime) {
         Booking booking = bookingRepository.findById(id).orElse(null);
         if (booking != null) {
             booking.setDate(date);
@@ -47,7 +47,7 @@ public class BookingService {
         return null;
     }
 
-    Booking upadateRoom(Long id, Long roomId) {
+    public Booking updateRoom(Long id, Long roomId) {
         Booking booking = bookingRepository.findById(id).orElse(null);
         if (booking != null) {
             booking.setId(roomId);
