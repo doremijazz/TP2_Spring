@@ -81,5 +81,10 @@ public class Booking {
     public void setEnd_time(LocalTime end_time) {
         this.end_time = end_time;
     }
+
+    @Override
+    public String toString() {
+        return String.format("%-5d | %-10s | %-10s | %-10s | %-10s", id, room.getName(), date, start_time, end_time);
+    }
     
 }
