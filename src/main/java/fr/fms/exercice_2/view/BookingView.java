@@ -29,7 +29,11 @@ public class BookingView {
     }
 
     void displayAllBookings() {
+        System.out.println("=== All Bookings ===");
+        System.out.printf("%-5s | %-10s | %-10s | %-10s | %-10s\n", "ID", "Room ID", "Date", "Start Time", "End Time");
+        System.out.println("-".repeat(65));
         bookingService.findAll().forEach(System.out::println);
+        System.out.println();
     }
 
     void displayBookingDetailsById() {
